@@ -1,37 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Movies Watch Lists</title>
-  <link rel="stylesheet" type="" href="index.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movies Watch Lists</title>
+    <link rel="stylesheet" type="" href="index.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <img class="imdb-icon" src="images/download.png" />
+        <input type="text" id="search-input" />
+        <button class="buttons" id="add-btn">
+          <img class="search-icon" src="images/search.png" />
+        </button>
 
-  <header>
-    <nav>  
-      <img class="imdb-icon" src="images/download.png"/>
-  <input type="text" id="search-input">
-<button class="buttons" id="add-btn">
-  <img class="search-icon" src="images/search.png"/>
+        <button class="watch-list-btn">
+          <img class="watch-list" src="images/tag.png" /> Watchlist
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section id="movie-container"></section>
+    </main>
+    <footer></footer>
 
-</button>
-
-  <button class="watch-list-btn"><img class="watch-list" src="images/tag.png"/> Watchlist</button>
-</nav>
-
-  </header>
-  <main>
-
-    <section id="movie-container">
-
-    </section>
-
-  </main>
-  <footer>
-
-  </footer>
-
-  <script src="index.js"></script>
-</body>
+    <script src="index.js"></script>
+  </body>
 </html>

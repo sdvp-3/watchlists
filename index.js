@@ -36,12 +36,12 @@ console.log(data)
   } else {
     movieEl.innerHTML = `<p>Film topilmadi</p>`;
   }
-}); */addBtn.addEventListener("click", async function () {
+}); */ addBtn.addEventListener("click", async function () {
   const movieName = searchInput.value;
 
   // 1-qadam: Filmlar ro'yxatini olish
   const res = await fetch(
-    `https://www.omdbapi.com/?s=${movieName}&apikey=7f96a4cb`
+    `https://www.omdbapi.com/?s=${movieName}&apikey=7f96a4cb`,
   );
   const data = await res.json();
 
@@ -50,10 +50,10 @@ console.log(data)
     const fullMovies = await Promise.all(
       data.Search.map(async (movie) => {
         const detailRes = await fetch(
-          `https://www.omdbapi.com/?i=${movie.imdbID}&apikey=7f96a4cb`
+          `https://www.omdbapi.com/?i=${movie.imdbID}&apikey=7f96a4cb`,
         );
         return await detailRes.json();
-      })
+      }),
     );
 
     // 3-qadam: Ekranga chiqarish
@@ -73,9 +73,9 @@ console.log(data)
         
           </div>
             <button class="add-to-watchlist">
-            <img src="images/tag.png" /> Watchlist
+            <img src="images/tag.png" />Watchlist
           </button>
-        </div>`
+        </div>`,
       )
       .join("");
   } else {
