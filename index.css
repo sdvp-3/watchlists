@@ -77,8 +77,8 @@ input {
   border-top-left-radius: 20px;
   border-bottom-left-radius: 20px;
   outline: none;
- margin-left: auto;
- margin-right: auto;
+  margin-left: auto;
+  margin-right: auto;
   padding-left: 20px;
 
 
@@ -198,10 +198,11 @@ main>section {
   border: 1px solid rgb(20, 83, 255);
   border-radius: 8px;
   color: white;
-  display: -webkit-box; 
- 
-   -webkit-box-orient: 
-   vertical; overflow: hidden;
+  display: -webkit-box;
+
+  -webkit-box-orient:
+    vertical;
+  overflow: hidden;
 }
 
 .add-to-watchlist {
@@ -256,7 +257,8 @@ main>section {
     height: 200px;
     margin-top: auto;
     margin-bottom: auto;
-    aspect-ratio: 2 / 3; object-fit: cover;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
   }
 
   .info-container {
@@ -267,7 +269,8 @@ main>section {
     font-size: 16px;
 
   }
-  .add-to-watchlist{
+
+  .add-to-watchlist {
     display: flex;
     justify-content: center;
     align-items: center;
