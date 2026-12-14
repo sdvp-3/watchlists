@@ -26,18 +26,21 @@ favoriteFilm.innerHTML = favFilm.map(movie => `
 }
 
 document.addEventListener("click", function(event) {
-    if (event.target.classList.contains("remove-btn")) {
+    if (event.target.classList.contains("add-to-watchlist")) {
         const movieId = event.target.dataset.id;
 
         // Bosilgan filmdan boshqa hamma filmlarni qoldiramiz (ya'ni shu filmni o'chiramiz)
-        watchlist = watchlist.filter(movie => movie.imdbID !== movieId);
+        favFilm = favFilm.filter(movie => movie.imdbID !== movieId);
 
         // Yangilangan ro'yxatni localStorage ga qayta yozamiz
-        localStorage.setItem("myWatchlist", JSON.stringify(watchlist));
+        localStorage.setItem("myWatchlist", JSON.stringify(favFilm));
 
         // Ekranni yangilaymiz
-        renderWatchlist();
+        renderFilm();
     }
 });
+
+
+
 
 renderFilm();
