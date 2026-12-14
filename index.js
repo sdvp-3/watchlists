@@ -9,9 +9,7 @@ addBtn.addEventListener("click", async function () {
 
   movieEl.innerHTML += `<div><img src="${data.Poster}" alt="${data.Title}" /></div>`;
 }); */
-const addBtn = document.getElementById("add-btn");
-const searchInput = document.getElementById("search-input");
-const movieEl = document.getElementById("movie-container");
+
 
 /* addBtn.addEventListener("click", async function () {
   const movieName = searchInput.value; // Foydalanuvchi yozgan film nomi
@@ -36,7 +34,16 @@ console.log(data)
   } else {
     movieEl.innerHTML = `<p>Film topilmadi</p>`;
   }
-}); */ addBtn.addEventListener("click", async function () {
+}); */
+
+const addBtn = document.getElementById("add-btn");
+const searchInput = document.getElementById("search-input");
+const movieEl = document.getElementById("movie-container");
+
+
+let favFilm =JSON.parse(localStorage.getItem("myWatchlist")) || [];
+
+ addBtn.addEventListener("click", async function () {
   const movieName = searchInput.value;
 
   // 1-qadam: Filmlar ro'yxatini olish
@@ -44,23 +51,27 @@ console.log(data)
     `https://www.omdbapi.com/?s=${movieName}&apikey=7f96a4cb`,
   );
   const data = await res.json();
-
   if (data.Search) {
+    console.log(data.Search)
     // 2-qadam: Har bir filmning imdbID si orqali to'liq ma'lumotini olish
     const fullMovies = await Promise.all(
       data.Search.map(async (movie) => {
         const detailRes = await fetch(
           `https://www.omdbapi.com/?i=${movie.imdbID}&apikey=7f96a4cb`,
         );
+       
         return await detailRes.json();
+        
       }),
     );
 
     // 3-qadam: Ekranga chiqarish
     movieEl.innerHTML = fullMovies
+
+    
       .map(
         (item) => `
-        <div class="movies">
+        <div class="movies" data-imdb="${item.imdbID}">
           <img class="movie-img" src="${item.Poster}" alt="${item.Title}" />
 
           <div class="info-container">
@@ -72,7 +83,7 @@ console.log(data)
           <p class="year-text">${item.Year} &bull; ${item.Type}</p>
         
           </div>
-            <button class="add-to-watchlist">
+            <button class="add-to-watchlist" data-imdb="${item.imdbID}">
             <img src="images/tag.png" />Watchlist
           </button>
         </div>`,
@@ -82,3 +93,51 @@ console.log(data)
     movieEl.innerHTML = `<p>Film topilmadi</p>`;
   }
 });
+
+
+
+document.addEventListener('click', function(e){
+  const addBtn= e.target.closest('.add-to-watchlist')
+
+  if(!addBtn) return;
+
+  if(addBtn){
+
+   
+   const dataIMdb = addBtn.dataset.imdb
+
+
+
+   fetch(`https://www.omdbapi.com/?i=${dataIMdb}&apikey=7f96a4cb`)
+     .then(res=>res.json())
+     .then(data=>{
+      const isAlreadySaved =favFilm.some(data=>data.imdbID===dataIMdb)
+
+
+   if(!isAlreadySaved){
+
+    favFilm.push(data)
+
+   localStorage.setItem("myWatchlist", JSON.stringify(favFilm));
+            
+            console.log("Saqlandi:", favFilm);
+   }
+   const oldEl = addBtn.innerHTML
+       addBtn.textContent ="Added"
+      
+   
+  setTimeout(() => {
+   addBtn.innerHTML=oldEl
+   
+  }, 1000);
+  
+     })
+
+
+
+  }
+    
+   
+})
+
+
