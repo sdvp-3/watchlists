@@ -6,7 +6,7 @@ let favFilm =JSON.parse(localStorage.getItem("myWatchlist")) || [];
 function renderFilm(){
 
   if(favFilm.length===0){
-  return  favoriteFilm.textContent = `<p>Don't have any film there</p>`;
+  return  favoriteFilm.textContent =" Don't have any film there"
     
   }
 
