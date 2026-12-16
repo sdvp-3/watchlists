@@ -54,7 +54,7 @@ try{
       )
       .join("");
   } else {
-    movieEl.innerHTML = `<p>Film topilmadi</p>`;
+    movieEl.innerHTML = `<p class="alerts">This Film Comming soon!!</p>`;
   }
 
 
@@ -81,7 +81,7 @@ document.addEventListener('click',async function(e){
    const dataIMdb =await addBtn.dataset.imdb
  const res=await  fetch(`https://www.omdbapi.com/?i=${dataIMdb}&apikey=7f96a4cb`)
  if(!res.ok){
-  throw Error("Movies is not available in this API key")
+  throw Error("Movies are not available in this API key")
  }
   const data = await res.json()
       const isAlreadySaved =favFilm.some(data=>data.imdbID===dataIMdb)

@@ -42,7 +42,7 @@ main {
 }
 
 .imdb-icon {
-  width: 100px;
+  width: 120px;
   height: 40px;
   margin-left: 10px;
   margin-top: auto;
@@ -196,12 +196,13 @@ margin-right: auto;
   border: 1px solid transparent; /* border: none o'rniga */
   padding: 2px 20px;
   transition: 0.7s; /* hoverdan chiqqanda ham silliq bo'lishi uchun bu yerga ko'chiring */
+  height: 40px;
 }
 .watch-list-btn:hover {
   background-color: rgba(36, 33, 55, 0.26);
   border: 1px solid blue;
   border-radius: 20px;
-
+height: 40px;
   transition: 0.7s;
   padding: 2px 20px;
   margin-right: 10px;
@@ -224,10 +225,11 @@ margin-right: auto;
   border-radius: 8px;
   color: white;
   display: -webkit-box;
-
+height: 50px;
   -webkit-box-orient:
     vertical;
-  overflow: hidden;
+  overflow-y: scroll;
+  overflow-x: hidden;
 }
 
 .add-to-watchlist {
@@ -256,6 +258,29 @@ margin-right: auto;
   margin-top: auto;
   margin-bottom: auto;
   margin-right: 15px;
+}
+.add-to-watchlist:hover{
+  transform: scale(0.95);
+  transition: 0.7s;
+  color: rgb(2, 203, 2);
+}
+.movies>img:hover{
+  transform: scale(0.95);
+  transition: 0.7s;
+  
+}
+
+section{
+  position:relative;
+
+}
+section>p{
+  position: absolute;
+  color: white;
+  bottom: 50%;
+  right: 50%;
+  transform: translateX(50%);
+
 }
 
 @media(max-width:768px) {
@@ -302,9 +327,34 @@ a{
     justify-content: center;
     align-items: center;
     width: 100px;
+   
     padding: 5px;
 
   }
+  .watch-list-btn{
+height: 40px;
+  }
+
+  .imdb-icon {
+  width: 200px;
+  height: 40px;
+  margin-left: 10px;
+  margin-top: auto;
+  margin-bottom: auto;
+  margin-right: 10px;
+}
+input{
+  font-size: 15px;
+}
 
 
+}
+
+@media(max-width:576px){
+main>section {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 24px;
+}
 }

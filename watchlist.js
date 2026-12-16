@@ -9,7 +9,7 @@ async function renderFilm(){
     try{
 
  if(favFilm.length===0){
-  return  favoriteFilm.textContent =" Don't have any film there"
+  return  favoriteFilm.innerHTML =`<p class="alerts">You did nod save this film!</p>`
     
   }
 
