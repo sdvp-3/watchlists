@@ -3,9 +3,12 @@ const favoriteFilm =document.getElementById('movie-container-favorite')
 
 let favFilm =JSON.parse(localStorage.getItem("myWatchlist")) || [];
 
-function renderFilm(){
+async function renderFilm(){
 
-  if(favFilm.length===0){
+
+    try{
+
+ if(favFilm.length===0){
   return  favoriteFilm.textContent =" Don't have any film there"
     
   }
@@ -23,9 +26,20 @@ favoriteFilm.innerHTML = favFilm.map(movie => `
         </div>
     `).join("");
 
+
+    }catch(err){
+        console.error("Has a some problem in this renderFilm function")
+    }
+
+
+
+ 
+
 }
 
-document.addEventListener("click", function(event) {
+document.addEventListener("click", async function(event) {
+
+try{
     if (event.target.classList.contains("add-to-watchlist")) {
         const movieId = event.target.dataset.id;
 
@@ -38,6 +52,14 @@ document.addEventListener("click", function(event) {
         // Ekranni yangilaymiz
         renderFilm();
     }
+
+}catch(err){
+    console.log("Has a problem Event key below renderFilm function")
+
+}
+
+
+
 });
 
 
