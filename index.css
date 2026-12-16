@@ -220,16 +220,22 @@ height: 40px;
 }
 
 .about-film {
-  padding: 5px;
-  border: 1px solid rgba(89, 100, 131, 0.238);
-  border-radius: 8px;
-  color: white;
+color: #94a3b8;
+  font-size: 0.85rem;
+  line-height: 1.45;
   display: -webkit-box;
-height: 50px;
-  -webkit-box-orient:
-    vertical;
-  overflow-y: scroll;
-  overflow-x: hidden;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+
+.about-film.expanded{
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  max-height: 110px;
+  overflow-y: auto;
 }
 
 .add-to-watchlist {
@@ -268,6 +274,15 @@ height: 50px;
   transform: scale(0.95);
   transition: 0.7s;
   
+}
+.read-more-btn {
+  background: none;
+  border: none;
+  color: #f5c518;
+  font-size: 0.8rem;
+  padding: 0;
+  cursor: pointer;
+  align-self: flex-start;
 }
 
 section{

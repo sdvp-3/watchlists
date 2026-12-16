@@ -43,7 +43,8 @@ try{
             <img class="raiting-img" src="images/star.png" /> ${item.imdbRating} IMDb
           </p>
           <strong class="title-film-name">${item.Title}</strong>
-          <p class="about-film">${item.Plot}</p>
+          <p class="about-film">${item.Plot}  </p>
+          <button class="read-more-btn">Read More</button>
           <p class="year-text">${item.Year} &bull; ${item.Type}</p>
         
           </div>
@@ -114,3 +115,10 @@ document.addEventListener('click',async function(e){
 })
 
 
+document.addEventListener("click", (e) => {
+  if (!e.target.classList.contains("read-more-btn")) return;
+
+  const plot = e.target.previousElementSibling;
+  const isExpanded = plot.classList.toggle("expanded");
+  e.target.textContent = isExpanded ? "Show less" : "Read more";
+});
